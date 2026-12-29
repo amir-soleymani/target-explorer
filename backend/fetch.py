@@ -3,6 +3,8 @@ import requests
 from pathlib import Path
 
 API_URL = "https://api.platform.opentargets.org/api/v4/graphql"
+DATA_DIR = Path(__file__).parent / "data"
+
 
 TARGETS_QUERY = """
     query DiseaseTargets($efoId: String!, $page: Pagination!) {
@@ -50,9 +52,10 @@ def run_query (query, variables):
 
 
 def main():
-    data = run_query(TARGETS_QUERY, { "efoId": "MONDO_0005314", "page": { "index": 0, "size": 25 } })
-    Path("data").mkdir(exist_ok=True)
-    with open("data/ms_targets.json", "w") as f:
+    data = run_query(TARGETS_QUERY, { "efoId": "MONDO_0005314", "page": { "index": 0, "size": 300 } })
+    DATA_DIR.mkdir(exist_ok=True)
+    out_path = DATA_DIR / "ms_targets.json"
+    with open(out_path, "w") as f:
         json.dump(data, f, indent=2)
 
     disease = data["disease"]
