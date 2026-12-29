@@ -3,6 +3,7 @@ import requests
 from pathlib import Path
 
 API_URL = "https://api.platform.opentargets.org/api/v4/graphql"
+
 TARGETS_QUERY = """
     query DiseaseTargets($efoId: String!, $page: Pagination!) {
         disease(efoId: $efoId) {
@@ -24,6 +25,19 @@ TARGETS_QUERY = """
             }
         }
     }
+"""
+
+SEARCH_QUERY = """
+query FindDisease($queryString: String!) {
+  search(queryString: $queryString, entityNames: ["disease"]) {
+    hits {
+      id
+      entity
+      name
+      description
+    }
+  }
+}
 """
 
 def run_query (query, variables): 

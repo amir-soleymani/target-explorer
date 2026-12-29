@@ -29,5 +29,5 @@ if __name__ == "__main__":
 
     df = to_dataframe(data)
 
-print(df.sort_values("europepmc", ascending=False).head(10))
+    print(df.sort_values("europepmc", ascending=False).head(10))
 
