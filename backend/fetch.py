@@ -43,7 +43,7 @@ query FindDisease($queryString: String!) {
 """
 
 def run_query (query, variables): 
-    response = requests.post(API_URL, json={"query": query, "variables": variables})
+    response = requests.post(API_URL, json={"query": query, "variables": variables}, timeout=30)
     response.raise_for_status()
     result = response.json()
     if "errors" in result:

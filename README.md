@@ -4,19 +4,19 @@ A small tool and analysis exploring the evidence behind drug targets in multiple
 
 ## The question
 
-Open Targets gives every gene an association score for a disease. Looking at the data, that ranking is dominated by genes that already have drugs against them. So the question is whether changing the ranking to use the non-clinical sources can surface anything useful.
+Open Targets gives every gene an association score for a disease. Looking at the data, that ranking is dominated by genes with strong existing clinical evidence. So the question is whether changing the ranking to use the non-clinical sources can surface anything useful.
 
 ## The result
 
 ![Clustering of MS targets](docs/targets.png)
 
-Genes that already have a drug against them, separated from those that do not.
+Genes with strong existing clinical evidence, separated from the rest.
 
 ## What I found
 
-- The default association score is dominated by `clinical_precedence`, so the top of the ranking is mostly genes that already have approved drugs.
+- The default association score is dominated by `clinical_precedence`, so the top of the ranking is mostly genes that already have a drug against them, approved or still in trials.
 - Ranking by literature instead brings up a different set of genes, but they are mainly biomarkers (NEFL, GFAP) or targets that were tried and failed (TNF). It narrows 300 genes down to about 19 worth a human look, which is not a discovery.
-- Clustering on the two usable evidence sources cleanly separates the 15 drugged genes from the other 285. That is a real split, but not a new one: the data already recorded it.
+- Clustering on the two usable evidence sources separates 15 genes from the other 285. K-Means separated the targets mainly by the strength of existing clinical evidence, rather than identifying new therapeutic targets. That is a real split, but not a new one: the data already recorded it.
 - The metric misled me once. Using all four sources, k=2 scored 0.904 on the silhouette score, which looked excellent. Plotting the clusters showed the model had isolated a single gene (HNRNPA1) with a rare evidence type. I dropped the two near-empty columns and re-ran. The lesson is to plot the clusters and not trust the score on its own.
 
 ## What's in the repo
