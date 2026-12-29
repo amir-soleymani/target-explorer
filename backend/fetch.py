@@ -5,6 +5,7 @@ saves the raw response to data/, so the rest of the project can work offline
 and always against the same snapshot.
 """
 
+import argparse
 import json
 from pathlib import Path
 
@@ -69,13 +70,13 @@ def run_query(query: str, variables: dict) -> dict:
     return result["data"]
 
 
-def main() -> None:
+def main(efo_id: str, size: int) -> None:
     """Download one disease's targets and save them, printing a short summary."""
     data = run_query(
-        TARGETS_QUERY, {"efoId": "MONDO_0005314", "page": {"index": 0, "size": 300}}
+        TARGETS_QUERY, {"efoId": efo_id, "page": {"index": 0, "size": size}}
     )
     DATA_DIR.mkdir(exist_ok=True)
-    out_path = DATA_DIR / "ms_targets.json"
+    out_path = DATA_DIR / f"{efo_id}_targets.json"
     with open(out_path, "w") as f:
         json.dump(data, f, indent=2)
 
@@ -90,4 +91,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+        description="Fetch disease targets from Open Targets."
+    )
+    parser.add_argument("efo_id", help="Disease identifier, e.g. MONDO_0005314")
+    parser.add_argument(
+        "--size", type=int, default=300, help="How many targets to fetch"
+    )
+    args = parser.parse_args()
+    main(args.efo_id, args.size)

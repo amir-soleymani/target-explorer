@@ -21,7 +21,7 @@ Genes with strong existing clinical evidence, separated from the rest.
 
 ## What's in the repo
 
-- `backend/fetch.py` — fetches the data from the Open Targets Platform API and saves it as JSON.
+- `backend/fetch.py` — fetches the data for one disease from the Open Targets Platform API and saves it as JSON. It takes the disease identifier on the command line, so any disease can be fetched without touching the code.
 - `backend/transform.py` — flattens the nested JSON into a table that can be ranked and analysed.
 - `backend/app.py` — a small FastAPI service with endpoints to search a disease and read its associated targets.
 - `backend/test_transform.py`, `backend/test_app.py` — tests, so a change that breaks the data shaping or the API is noticed.
@@ -36,9 +36,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python fetch.py           # downloads the data into backend/data/
-uvicorn app:app --reload  # API docs at http://127.0.0.1:8000/docs
-pytest                    # runs the tests
+python fetch.py MONDO_0005314   # saves backend/data/MONDO_0005314_targets.json
+uvicorn app:app --reload        # API docs at http://127.0.0.1:8000/docs
+pytest                          # runs the tests
+```
+
+`MONDO_0005314` is relapsing-remitting multiple sclerosis, which is the disease the notebook uses. You can fetch any other disease the same way, and `--size` sets how many targets to download (300 by default):
+
+```bash
+python fetch.py EFO_0000249 --size 500
 ```
 
 The `data/` folder is gitignored, so there is no data after cloning. Run `fetch.py` first, or the notebook fails on its first cell.
