@@ -21,6 +21,8 @@ Genes with strong existing clinical evidence, separated from the rest.
 
 ![Evidence sources per disease](docs/sources.png)
 
+- A model trained on the non-clinical evidence predicts which genes already have a drug with a ROC-AUC of 0.76 on a random split. Most of that signal is literature, so the model is partly measuring how much attention a gene has had.
+- Held out completely, the same model scores 0.26 on MS, which is worse than random. In MS the best studied genes are biomarkers rather than drug targets, so the rule the model learned is inverted there. A single random split would have hidden this.
 - The metric misled me once. Using all four sources, k=2 scored 0.904 on the silhouette score, which looked excellent. Plotting the clusters showed the model had isolated a single gene (HNRNPA1) with a rare evidence type. I dropped the two near-empty columns and re-ran. The lesson is to plot the clusters and not trust the score on its own.
 
 ## What's in the repo
@@ -29,7 +31,8 @@ Genes with strong existing clinical evidence, separated from the rest.
 - `backend/transform.py` — flattens the nested JSON into a table that can be ranked and analysed.
 - `backend/app.py` — a small FastAPI service with endpoints to search a disease and read its associated targets.
 - `backend/test_transform.py`, `backend/test_app.py` — tests, so a change that breaks the data shaping or the API is noticed.
-- `backend/analysis.ipynb` — the analysis and the findings.
+- `backend/analysis.ipynb` — the exploratory analysis: what the association score is made of, and how the evidence compares across four diseases.
+- `backend/model.ipynb` — a model that tries to predict which genes already have a drug from the other evidence, with a random split and a leave-one-disease-out test.
 
 ## How to run it
 
@@ -61,11 +64,11 @@ python fetch.py EFO_0000249 --size 500
 
 The `data/` folder is gitignored, so there is no data after cloning. Run `fetch.py` first, or the notebook fails on its first cell.
 
-Then open `backend/analysis.ipynb` and select the `.venv` interpreter as the kernel.
+Then open `backend/analysis.ipynb` and `backend/model.ipynb`, and select the `.venv` interpreter as the kernel. Both notebooks need all four diseases fetched.
 
 ## Technology
 
-Python, FastAPI, Pandas, scikit-learn, Matplotlib, pytest.
+Python, FastAPI, Pandas, scikit-learn, Matplotlib, pytest, Ruff.
 
 ## Limitations
 
